@@ -981,21 +981,23 @@
       const f = by.free || plans[0], pr = by.pro || plans[1];
       const Y = '<span class="yes">✓</span>', N = '<span class="no">—</span>';
       const row = (label, a, b) => `<tr><td>${label}</td><td>${a}</td><td>${b}</td></tr>`;
-      $("compareOut").innerHTML = `<table>
-        <thead><tr><th>შესაძლებლობა</th><th>${esc(f.name)}</th><th>${esc(pr.name)}</th></tr></thead>
-        <tbody>
-          <tr class="grp"><td colspan="3">ზომა</td></tr>
-          ${row("კლასები", `<b>${lim(f.max_classes)}</b>`, `<b>${lim(pr.max_classes)}</b>`)}
-          ${row("მასწავლებლები", `<b>${lim(f.max_teachers)}</b>`, `<b>${lim(pr.max_teachers)}</b>`)}
-          <tr class="grp"><td colspan="3">ცხრილი</td></tr>
-          ${row("სამუშაო დღეები და ცხრილის აგება", Y, Y)}
-          ${row("გაცდენების გადანაცვლება", Y, Y)}
-          ${row("დინამიკური ჩანაცვლება", N, Y)}
-          <tr class="grp"><td colspan="3">ანგარიში</td></tr>
-          ${row("რამდენიმე სკოლის მართვა", Y, Y)}
-          ${row("გადახდების სრული ისტორია", Y, Y)}
-        </tbody></table>`;
-    }
+      const compareEl = $("compareOut");
+      if (compareEl) {
+        compareEl.innerHTML = `<table>
+          <thead><tr><th>შესაძლებლობა</th><th>${esc(f.name)}</th><th>${esc(pr.name)}</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="3">ზომა</td></tr>
+            ${row("კლასები", `<b>${lim(f.max_classes)}</b>`, `<b>${lim(pr.max_classes)}</b>`)}
+            ${row("მასწავლებლები", `<b>${lim(f.max_teachers)}</b>`, `<b>${lim(pr.max_teachers)}</b>`)}
+            <tr class="grp"><td colspan="3">ცხრილი</td></tr>
+            ${row("სამუშაო დღეები და ცხრილის აგება", Y, Y)}
+            ${row("გაცდენების გადანაცვლება", Y, Y)}
+            ${row("დინამიკური ჩანაცვლება", N, Y)}
+            <tr class="grp"><td colspan="3">ანგარიში</td></tr>
+            ${row("რამდენიმე სკოლის მართვა", Y, Y)}
+            ${row("გადახდების სრული ისტორია", Y, Y)}
+          </tbody></table>`;
+      }
 
     /* ---------- School board & schedule rendering ---------- */
     function syncBoardFromState() {
